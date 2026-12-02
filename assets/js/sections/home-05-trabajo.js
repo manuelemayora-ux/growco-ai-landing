@@ -4,8 +4,8 @@
  * tabs 360, viewer 420, info 480) and runs the tabs ([data-tabs] roving tabindex, arrows/Home/End, 7 s auto-rotation
  * writing --tp, paused on hover / focus / off-screen). site.js opens the player for any [data-play].
  * This script adds:
- *   - case switch: the outgoing case's media cross-fades for .8 s over the incoming one (.is-out, 900 ms), the info
- *     re-rises (CSS), the headline figure rolls (GC.odometer), the strip keeps the active tab in view (phone);
+ *   - case switch (rev4 list): the open case follows the list of rows; a pick brings its detail into view (settle),
+ *     the info re-rises (CSS) and the headline figure rolls (GC.odometer);
  *   - before/after viewer (OSMO, cost per new account Mar → Sep 2026, index 100 → big figure −43 %; percentages only): --dv/--dt engine with the reference modes — scroll scrub
  *     (st = (vh·.88 − top) / max(80, min(vh·.76, vh·.88 − (vh·.7 − h))), dv .85 → .15, lerp .2), replay after a tab
  *     change (1.7 s easeInOutCubic), manual drag (mouse anywhere; touch from the handle or after a horizontal move
@@ -33,7 +33,6 @@ const onFrame = GC.onFrame || null;
 const wake = GC.wake || (() => {});
 
 const main = sec.querySelector('.wk-main');
-const strip = sec.querySelector('.wk-tabs');
 const tabs = [...sec.querySelectorAll('.wk-tab')];
 const panels = [...sec.querySelectorAll('.wk-panel')];
 if (!main || !panels.length) return;
@@ -348,31 +347,32 @@ doc.addEventListener('click', e => {
 });
 
 /* ---------------------------------------------------------------- case switch */
-let outT = 0;
-function keepTabVisible(i) {
-  const t = tabs[i];
-  if (!strip || !t || strip.scrollWidth <= strip.clientWidth + 2) return;
-  const pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
-  const left = t.offsetLeft - pad;
-  if (left < strip.scrollLeft || t.offsetLeft + t.offsetWidth > strip.scrollLeft + strip.clientWidth - pad) {
-    try { strip.scrollTo({ left, behavior: RM ? 'auto' : 'smooth' }); } catch (_) { strip.scrollLeft = left; }
-  }
+/* rev4 list: the four rows sit together and the open case's viewer + info follow the list. After a pick, bring the
+ * detail into view: the whole list under the header when the screen is tall enough to also show the viewer, else the
+ * viewer itself. Nothing above the list changes size, so there is no jump to compensate. */
+const listEl = tabs[0] || null;
+function settle(i) {
+  const pnl = panels[i];
+  if (!pnl || !listEl) return;
+  const vh = window.innerHeight, lead = Math.min(104, vh * 0.14);
+  const top = pnl.getBoundingClientRect().top;
+  if (top < vh * 0.5 && top > lead - 8) return;
+  const listTop = listEl.getBoundingClientRect().top;
+  const room = top - listTop + lead + 320 <= vh;
+  const to = window.scrollY + (room ? listTop : top) - lead;
+  try { window.scrollTo({ top: to, behavior: RM ? 'instant' : 'smooth' }); } catch (_) { window.scrollTo(0, to); }
 }
 main.addEventListener('gc:tab', e => {
   const i = e.detail && typeof e.detail.index === 'number' ? e.detail.index : -1;
   if (i < 0 || i === cur || !panels[i]) return;
-  const prev = panels[cur];
   cur = i;
-  panels.forEach(p => p.classList.toggle('is-out', p === prev));
-  clearTimeout(outT);
-  outT = setTimeout(() => prev.classList.remove('is-out'), 900);
   if (i === ab && abView) {
     if (RM) { S.mode = 'hold'; S.dv = END; writeDv(END); }
     else { S.mode = 'replay'; S.r0 = performance.now(); S.dv = START; writeDv(START); S.counted = true; countAB(); }
   } else rollNumeral(panels[i]);
   updateGate();
   syncVideos(true);
-  keepTabVisible(i);
+  if (e.detail.user) settle(i);
   wake();
 });
 

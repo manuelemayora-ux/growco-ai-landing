@@ -49,11 +49,11 @@
   <link rel="preload" as="image" imagesrcset="/assets/img/hero-crowd-960.webp 960w, /assets/img/hero-crowd-1600.webp 1600w, /assets/img/hero-crowd-2400.webp 2400w" imagesizes="(max-aspect-ratio: 16/9) 177vh, 100vw" type="image/webp" media="(min-width: 810px)" fetchpriority="high">
 
   <link rel="stylesheet" href="/assets/css/site.css?v=aab84093">
-  <link rel="stylesheet" href="/assets/css/home.css?v=60ad6d6c">
+  <link rel="stylesheet" href="/assets/css/home.css?v=024b5276">
 
   <script src="/assets/js/motion.js?v=d940b3af" defer></script>
   <script src="/assets/js/site.js?v=d2a6e7b4" defer></script>
-  <script src="/assets/js/home.js?v=a9b37714" defer></script>
+  <script src="/assets/js/home.js?v=dcc776be" defer></script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2: everything denied until the visitor accepts in the cookie banner
        (site.js · [data-consent]); a stored "granted" choice is applied before the first hit. -->
@@ -793,27 +793,34 @@
       </div>
     </header>
 
-    <div class="wk-main" data-tabs data-tabs-keep data-autorotate="7000">
-      <div class="wk-tabs js-only" role="tablist" aria-label="Casos de clientes" data-reveal data-reveal-delay="360" data-reveal-y="16">
+    <div class="wk-main" data-tabs data-tabs-keep>
+      <!-- rev4 (2026-12-02, client): the four cases read as a list — every row shows the brand, its sector and its headline
+           figure, all four visible at once; the open case's viewer + info follow the list (the DOM keeps the
+           tabs pattern). Order by client decision: OSMO · DLC · Dra. Valderrama · Academia Europea. No auto-rotation. -->
+      <div class="wk-tabs js-only" role="tablist" aria-orientation="vertical" aria-label="Casos de clientes">
         <button class="wk-tab is-active" type="button" data-tab aria-selected="true">
           <span class="wk-chip"><img src="/assets/img/clientes/osmo.webp" width="327" height="105" style="height:15px" alt="Logo de OSMO" loading="lazy" decoding="async"></span>
-          <span class="wk-tab-t"><b>OSMO</b><small>Cuentas nuevas ×2 · CAC −43%</small></span>
-          <i class="wk-prog" aria-hidden="true"></i>
-        </button>
-        <button class="wk-tab" type="button" data-tab aria-selected="false" tabindex="-1">
-          <span class="wk-chip"><img src="/assets/img/clientes/valderrama.webp" width="366" height="129" style="height:25px" alt="Logo de Dra. Valderrama" loading="lazy" decoding="async"></span>
-          <span class="wk-tab-t"><b>Dra. Valderrama</b><small>3–4 <span aria-hidden="true">→</span><span class="sr">a</span> 6–7 clientes/semana</small></span>
-          <i class="wk-prog" aria-hidden="true"></i>
+          <span class="wk-tab-t"><b>OSMO</b><small>Fintech</small></span>
+          <span class="wk-tab-f"><b>−43%</b><small>costo por cuenta nueva</small></span>
+          <i class="wk-tab-x" aria-hidden="true"></i>
         </button>
         <button class="wk-tab" type="button" data-tab aria-selected="false" tabindex="-1">
           <span class="wk-chip wk-chip--3"><img src="/assets/img/clientes/dlc.webp" width="303" height="163" style="height:16px" alt="Logo de DLC" loading="lazy" decoding="async"><img src="/assets/img/clientes/roadmarket.webp" width="381" height="116" style="height:11px" alt="Logo de RoadMarket" loading="lazy" decoding="async"><img src="/assets/img/clientes/icee.webp" width="237" height="192" style="height:21px" alt="Logo de ICEE" loading="lazy" decoding="async"></span>
-          <span class="wk-tab-t"><b>DLC · RoadMarket · ICEE</b><small>411M impresiones</small></span>
-          <i class="wk-prog" aria-hidden="true"></i>
+          <span class="wk-tab-t"><b>DLC · RoadMarket · ICEE</b><small>3 marcas</small></span>
+          <span class="wk-tab-f"><b>411M</b><small>impresiones en 24 meses</small></span>
+          <i class="wk-tab-x" aria-hidden="true"></i>
+        </button>
+        <button class="wk-tab" type="button" data-tab aria-selected="false" tabindex="-1">
+          <span class="wk-chip"><img src="/assets/img/clientes/valderrama.webp" width="366" height="129" style="height:25px" alt="Logo de Dra. Valderrama" loading="lazy" decoding="async"></span>
+          <span class="wk-tab-t"><b>Dra. Valderrama</b><small>Medicina estética</small></span>
+          <span class="wk-tab-f"><b>6–7</b><small>clientes por semana, antes 3–4</small></span>
+          <i class="wk-tab-x" aria-hidden="true"></i>
         </button>
         <button class="wk-tab" type="button" data-tab aria-selected="false" tabindex="-1">
           <span class="wk-chip"><img src="/assets/img/clientes/academia-europea.webp" width="215" height="215" style="height:32px" alt="Logo de Academia Europea" loading="lazy" decoding="async"></span>
-          <span class="wk-tab-t"><b>Academia Europea</b><small>1.4M vistas en un reel</small></span>
-          <i class="wk-prog" aria-hidden="true"></i>
+          <span class="wk-tab-t"><b>Academia Europea</b><small>Educación</small></span>
+          <span class="wk-tab-f"><b>1.4M</b><small>vistas en un solo reel</small></span>
+          <i class="wk-tab-x" aria-hidden="true"></i>
         </button>
       </div>
 
@@ -910,6 +917,57 @@
           </div>
         </div>
 
+        <!-- 03 · DLC · RoadMarket · ICEE. "DLC Corporativo" Meta Ads account (DLC, RoadMarket tiendas, ICEE, Empleos DLC),
+             last 24 months (Oct 2024 – Oct 2026), managed by Growco for 2+ years: 411M impresiones · 8.6M personas · 1.63M clics
+             · CPM $0.32 · CPC $0.08 (spend not published). Generic roadside store at dusk (generated, unbranded) + reach rings. -->
+        <div class="wk-panel" data-tab-panel data-kind="photo">
+          <div class="wk-view wk-view--photo" data-reveal data-reveal-delay="420" data-reveal-y="30">
+            <div class="wk-case">
+              <div class="wk-lay wk-photo wk-photo--dlc">
+                <picture>
+                  <source media="(max-width:809px)" srcset="/assets/img/casos/dlc-v-960.webp" width="960" height="1200">
+                  <img class="wk-ph" src="/assets/img/casos/dlc-1280.webp" srcset="/assets/img/casos/dlc-1280.webp 1280w, /assets/img/casos/dlc-2048.webp 2048w" sizes="(max-width:1099px) 100vw, 1320px" width="1280" height="714" alt="Tienda de conveniencia de una gasolinera al anochecer, con una máquina de granizados y un estante de aceites para motor" loading="lazy" decoding="async">
+                </picture>
+                <i class="wk-scrim"></i>
+                <div class="wk-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="wk-num wk-num-b"><span class="wk-pill">Personas alcanzadas</span><span class="wk-ghost">8.6M</span></div>
+                <div class="wk-num wk-num-a"><span class="wk-pill is-a"><i aria-hidden="true"></i>Impresiones · 24 meses</span><span class="wk-big" data-wk-odo="411M">411M</span></div>
+              </div>
+            </div>
+            <div class="wk-top"><span class="wk-cl"><i class="wk-port" aria-hidden="true"></i>DLC · RoadMarket · ICEE · 24 meses</span><span class="wk-ml">Meta Ads · 3 marcas a la vez</span></div>
+          </div>
+          <div class="wk-info" data-reveal data-reveal-delay="480" data-reveal-y="18">
+            <div class="wk-info-in wk-info-in--rich">
+              <div class="wk-il">
+                <p class="wk-meta"><span>3 marcas</span><span>Reclutamiento</span><span>Más de 2 años</span></p>
+                <h3 class="wk-title">411M impresiones para 3 marcas, con clics a $0.08</h3>
+                <dl class="wk-kpis">
+                  <div><dt>Personas alcanzadas</dt><dd>8.6M</dd></div>
+                  <div><dt>Clics</dt><dd>1.63M</dd></div>
+                  <div><dt>CPM</dt><dd>$0.32</dd></div>
+                </dl>
+                <p class="wk-src">Cuenta DLC Corporativo en Meta Ads (DLC, RoadMarket, ICEE y Empleos DLC), últimos 24 meses: oct 2024 – oct 2026.</p>
+              </div>
+              <div class="wk-ir">
+                <p class="wk-sum">Desde hace más de 2 años manejamos la pauta de DLC, RoadMarket e ICEE. Mantenemos a las tres marcas presentes todo el año, impulsamos la conversión en cada temporada y cubrimos el reclutamiento de Empleos DLC, con un costo por clic de $0.08.</p>
+                <div class="wk-did">
+                  <p class="wk-did-h" id="wk-did-dlc">Qué hicimos</p>
+                  <ol aria-labelledby="wk-did-dlc">
+                    <li>Campañas de alcance sostenido para DLC, RoadMarket e ICEE</li>
+                    <li>Tácticas de conversión por temporada para cada marca</li>
+                    <li>Campañas de reclutamiento para Empleos DLC</li>
+                    <li>Las tres marcas y el reclutamiento coordinados en una sola cuenta</li>
+                  </ol>
+                </div>
+                <div class="wk-foot">
+                  <ul class="wk-svs" aria-label="Plataformas y servicios"><li>Meta Ads</li><li>Alcance</li><li>Conversión</li><li>Reclutamiento</li></ul>
+                  <div class="wk-acts"><a class="wk-read" href="/#contacto" data-service="Pauta digital" data-track="cta_click" data-track-loc="trabajo_dlc" aria-label="Solicita tu propuesta de Pauta digital">Solicita tu propuesta<svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- 02 · Dra. Valderrama · Medicina Estética. Client testimony (Growco's owner) + account data: from boosted Instagram
              posts to Click-to-WhatsApp on Meta Ads (since end of July 2026) · 3–4 → 6–7 clients a week, better qualified ·
              1,982 WhatsApp conversations · ≈$1.06 average, $0.86 main campaign in September · +59 % conversations a month
@@ -960,57 +1018,6 @@
                 <div class="wk-foot">
                   <ul class="wk-svs" aria-label="Plataformas y servicios"><li>Meta Ads</li><li>Click-to-WhatsApp</li><li>Calidad de leads</li></ul>
                   <div class="wk-acts"><a class="wk-read" href="/#contacto" data-service="Pauta digital" data-track="cta_click" data-track-loc="trabajo_valderrama" aria-label="Solicita tu propuesta de Pauta digital">Solicita tu propuesta<svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 03 · DLC · RoadMarket · ICEE. "DLC Corporativo" Meta Ads account (DLC, RoadMarket tiendas, ICEE, Empleos DLC),
-             last 24 months (Oct 2024 – Oct 2026), managed by Growco for 2+ years: 411M impresiones · 8.6M personas · 1.63M clics
-             · CPM $0.32 · CPC $0.08 (spend not published). Generic roadside store at dusk (generated, unbranded) + reach rings. -->
-        <div class="wk-panel" data-tab-panel data-kind="photo">
-          <div class="wk-view wk-view--photo" data-reveal data-reveal-delay="420" data-reveal-y="30">
-            <div class="wk-case">
-              <div class="wk-lay wk-photo wk-photo--dlc">
-                <picture>
-                  <source media="(max-width:809px)" srcset="/assets/img/casos/dlc-v-960.webp" width="960" height="1200">
-                  <img class="wk-ph" src="/assets/img/casos/dlc-1280.webp" srcset="/assets/img/casos/dlc-1280.webp 1280w, /assets/img/casos/dlc-2048.webp 2048w" sizes="(max-width:1099px) 100vw, 1320px" width="1280" height="714" alt="Tienda de conveniencia de una gasolinera al anochecer, con una máquina de granizados y un estante de aceites para motor" loading="lazy" decoding="async">
-                </picture>
-                <i class="wk-scrim"></i>
-                <div class="wk-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="wk-num wk-num-b"><span class="wk-pill">Personas alcanzadas</span><span class="wk-ghost">8.6M</span></div>
-                <div class="wk-num wk-num-a"><span class="wk-pill is-a"><i aria-hidden="true"></i>Impresiones · 24 meses</span><span class="wk-big" data-wk-odo="411M">411M</span></div>
-              </div>
-            </div>
-            <div class="wk-top"><span class="wk-cl"><i class="wk-port" aria-hidden="true"></i>DLC · RoadMarket · ICEE · 24 meses</span><span class="wk-ml">Meta Ads · 3 marcas a la vez</span></div>
-          </div>
-          <div class="wk-info" data-reveal data-reveal-delay="480" data-reveal-y="18">
-            <div class="wk-info-in wk-info-in--rich">
-              <div class="wk-il">
-                <p class="wk-meta"><span>3 marcas</span><span>Reclutamiento</span><span>Más de 2 años</span></p>
-                <h3 class="wk-title">411M impresiones para 3 marcas, con clics a $0.08</h3>
-                <dl class="wk-kpis">
-                  <div><dt>Personas alcanzadas</dt><dd>8.6M</dd></div>
-                  <div><dt>Clics</dt><dd>1.63M</dd></div>
-                  <div><dt>CPM</dt><dd>$0.32</dd></div>
-                </dl>
-                <p class="wk-src">Cuenta DLC Corporativo en Meta Ads (DLC, RoadMarket, ICEE y Empleos DLC), últimos 24 meses: oct 2024 – oct 2026.</p>
-              </div>
-              <div class="wk-ir">
-                <p class="wk-sum">Desde hace más de 2 años manejamos la pauta de DLC, RoadMarket e ICEE. Mantenemos a las tres marcas presentes todo el año, impulsamos la conversión en cada temporada y cubrimos el reclutamiento de Empleos DLC, con un costo por clic de $0.08.</p>
-                <div class="wk-did">
-                  <p class="wk-did-h" id="wk-did-dlc">Qué hicimos</p>
-                  <ol aria-labelledby="wk-did-dlc">
-                    <li>Campañas de alcance sostenido para DLC, RoadMarket e ICEE</li>
-                    <li>Tácticas de conversión por temporada para cada marca</li>
-                    <li>Campañas de reclutamiento para Empleos DLC</li>
-                    <li>Las tres marcas y el reclutamiento coordinados en una sola cuenta</li>
-                  </ol>
-                </div>
-                <div class="wk-foot">
-                  <ul class="wk-svs" aria-label="Plataformas y servicios"><li>Meta Ads</li><li>Alcance</li><li>Conversión</li><li>Reclutamiento</li></ul>
-                  <div class="wk-acts"><a class="wk-read" href="/#contacto" data-service="Pauta digital" data-track="cta_click" data-track-loc="trabajo_dlc" aria-label="Solicita tu propuesta de Pauta digital">Solicita tu propuesta<svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
                 </div>
               </div>
             </div>
