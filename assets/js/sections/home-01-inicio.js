@@ -131,7 +131,7 @@ function renderOff() {
   offCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   offCtx.globalCompositeOperation = 'source-over';
   try { offCtx.drawImage(img, fit.x, fit.y, fit.w, fit.h); } catch (_) { return; }
-  offCtx.fillStyle = 'rgba(3,6,18,.16)';
+  offCtx.fillStyle = 'rgba(3,6,18,.04)';
   offCtx.fillRect(0, 0, W, H);
   offOk = true;
 }
@@ -272,7 +272,7 @@ function draw() {
     if (lit) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       for (const v of live) maskDisc(v.w.x, v.w.y, v.R - v.band * 5, v.R + v.band, v.fade, false);
-      if (str > 0.01) maskDisc(px, py, diag * 0.035, diag * 0.12, 0.85 * str, true);
+      if (str > 0.01) maskDisc(px, py, diag * 0.05, diag * 0.155, str, true);
       ctx.globalCompositeOperation = 'source-in';
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(off, 0, 0);
