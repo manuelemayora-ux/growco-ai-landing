@@ -361,3 +361,85 @@ html.js #trabajo .wk-panel.is-active .is-on .wk-bars-c span{animation:wk-fade .5
   #trabajo .wk-did{margin-bottom:18px}
   #trabajo .wk-brands{margin-top:40px;padding-top:22px}
 }
+
+/* rev5 (2026-12-03, client): info block re-ordered to read as a story — what happened (title + summary) · the figures
+   in one full-width strip · what we did (four steps side by side) · source + platforms + action. The markup keeps its
+   two groups (.wk-il / .wk-ir); display:contents lets every piece be placed on the block's own grid. */
+#trabajo .wk-info-in :is(.wk-il,.wk-ir){display:contents}
+#trabajo .wk-info-in{display:flex;flex-direction:column;gap:0}
+#trabajo .wk-info-in .wk-meta{order:1}
+#trabajo .wk-info-in .wk-title{order:2}
+#trabajo .wk-info-in .wk-sum{order:3;margin:16px 0 0}
+#trabajo .wk-info-in .wk-kpis{order:4;max-width:none}
+#trabajo .wk-info-in .wk-did{order:5;max-width:none;margin:28px 0 0}
+#trabajo .wk-info-in .wk-foot{order:6;margin-top:22px}
+#trabajo .wk-info-in .wk-src{order:7;max-width:none}
+@media (min-width:810px){
+  #trabajo .wk-did ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,40px)}
+}
+@media (min-width:1100px){
+  #trabajo .wk-info-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(28px,4vw,72px);row-gap:0;align-items:start;grid-template-areas:"meta meta" "title sum" "kpis kpis" "did did" "src foot"}
+  #trabajo .wk-info-in .wk-meta{grid-area:meta}
+  #trabajo .wk-info-in .wk-title{grid-area:title;font-size:clamp(32px,3.1vw,46px)}
+  #trabajo .wk-info-in .wk-sum{grid-area:sum;margin:4px 0 0;max-width:50ch}
+  /* figures: one strip across the block, bigger numerals */
+  #trabajo .wk-info-in .wk-kpis{grid-area:kpis;margin:clamp(30px,3vw,44px) 0 0}
+  #trabajo .wk-info-in .wk-kpis>div{padding:18px 20px 0 0}
+  #trabajo .wk-info-in .wk-kpis>div+div{padding-left:22px}
+  #trabajo .wk-info-in .wk-kpis dd{font-size:clamp(34px,3.3vw,50px)}
+  #trabajo .wk-info-in .wk-kpis--6{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:0}
+  #trabajo .wk-info-in .wk-kpis--6>div:nth-child(n){padding:18px 12px 0 18px;box-shadow:inset 1px 0 0 var(--line)}
+  #trabajo .wk-info-in .wk-kpis--6>div:first-child{padding-left:0;box-shadow:none}
+  #trabajo .wk-info-in .wk-kpis--6 dd{font-size:clamp(30px,2.9vw,42px)}
+  #trabajo .wk-info-in .wk-kpis--6 dd.wk-kd{font-size:11px}
+  /* what we did: four steps side by side under one rule */
+  #trabajo .wk-info-in .wk-did{grid-area:did;margin:clamp(30px,3vw,44px) 0 0}
+  #trabajo .wk-did-h{margin-bottom:12px}
+  #trabajo .wk-did ol{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0}
+  #trabajo .wk-did li{padding:16px 26px 0 0;font-size:15.5px}
+  #trabajo .wk-did li::before{position:static;display:block;margin-bottom:10px}
+  #trabajo .wk-did small{margin-top:6px}
+  #trabajo .wk-info-in .wk-src{grid-area:src;margin:clamp(26px,2.6vw,36px) 0 0;max-width:600px}
+  #trabajo .wk-info-in .wk-foot{grid-area:foot;margin-top:clamp(26px,2.6vw,36px)}
+}
+
+/* rev6 (2026-12-03, client: "las cifras tienen que ser eye catching"): the results strip becomes a row of tiles.
+   One loud element per case — the first figure sits on solid accent with ink type — the rest are quiet glass tiles with
+   the numeral in accent. Relative figures carry a direction badge ([data-dir] up = growth, down = cost cut). The digits
+   roll in when the strip enters the viewport (JS: rollKpis). */
+#trabajo .wk-info-in .wk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;row-gap:8px;margin-top:24px;align-self:stretch}
+#trabajo .wk-info-in .wk-kpis>div:nth-child(n){position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:0;min-height:128px;padding:14px 14px 16px;border:0;border-radius:18px;background:color-mix(in srgb,var(--white) 5%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+#trabajo .wk-info-in .wk-kpis:not(.wk-kpis--6)>div:first-child{grid-column:1/-1}
+#trabajo .wk-info-in .wk-kpis dt{order:0;font-size:10px;letter-spacing:.07em;color:color-mix(in srgb,var(--white) 66%,transparent)}
+#trabajo .wk-info-in .wk-kpis>div[data-dir] dt{padding-right:30px}
+#trabajo .wk-info-in .wk-kpis dd:not(.wk-kd){order:1;margin-top:auto;padding-top:20px;font-size:clamp(34px,10.5vw,44px);line-height:.9;letter-spacing:-.05em;color:var(--accent)}
+#trabajo .wk-info-in .wk-kpis dd.wk-kd{order:2;margin-top:9px;font-size:10px;letter-spacing:0;min-height:2.8em}
+#trabajo .wk-info-in .wk-kpis>div[data-dir]::after{content:"";position:absolute;top:11px;right:11px;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--accent) 15%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B5F47F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/13px no-repeat}
+#trabajo .wk-info-in .wk-kpis>div[data-dir="down"]::after{rotate:90deg}
+/* the loud one */
+#trabajo .wk-info-in .wk-kpis>div:first-child{background:var(--accent);box-shadow:none}
+#trabajo .wk-info-in .wk-kpis>div:first-child dt{color:color-mix(in srgb,var(--ink) 74%,transparent)}
+#trabajo .wk-info-in .wk-kpis>div:first-child dd:not(.wk-kd){color:var(--ink)}
+#trabajo .wk-info-in .wk-kpis>div:first-child dd.wk-kd{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+#trabajo .wk-info-in .wk-kpis>div:first-child[data-dir]::after{background:color-mix(in srgb,var(--ink) 12%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1331' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/13px no-repeat}
+#trabajo .wk-info-in .wk-kpis:not(.wk-kpis--6)>div:first-child dd:not(.wk-kd){font-size:clamp(52px,16vw,68px)}
+@media (min-width:810px){
+  #trabajo .wk-info-in .wk-kpis{grid-template-columns:1.25fr 1fr 1fr;gap:10px;row-gap:10px;margin-top:30px}
+  #trabajo .wk-info-in .wk-kpis--6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #trabajo .wk-info-in .wk-kpis:not(.wk-kpis--6)>div:first-child{grid-column:auto}
+  #trabajo .wk-info-in .wk-kpis>div:nth-child(n){min-height:156px;padding:16px 18px 20px;border-radius:20px}
+  #trabajo .wk-info-in .wk-kpis dt{font-size:10.5px;letter-spacing:.08em}
+  #trabajo .wk-info-in .wk-kpis>div[data-dir]::after{top:13px;right:13px;width:26px;height:26px;background-size:14px}
+  #trabajo .wk-info-in .wk-kpis dd:not(.wk-kd),
+  #trabajo .wk-info-in .wk-kpis:not(.wk-kpis--6)>div:first-child dd:not(.wk-kd){font-size:clamp(44px,5.4vw,56px)}
+  #trabajo .wk-info-in .wk-kpis dd.wk-kd{font-size:11px;min-height:0}
+}
+@media (min-width:1100px){
+  #trabajo .wk-info-in .wk-kpis{margin-top:clamp(30px,3vw,44px)}
+  #trabajo .wk-info-in .wk-kpis>div:nth-child(n){min-height:176px;padding:18px 20px 22px}
+  #trabajo .wk-info-in .wk-kpis dd:not(.wk-kd),
+  #trabajo .wk-info-in .wk-kpis:not(.wk-kpis--6)>div:first-child dd:not(.wk-kd){font-size:clamp(56px,5.4vw,80px)}
+  #trabajo .wk-info-in .wk-kpis--6{grid-template-columns:1.3fr repeat(5,minmax(0,1fr))}
+  #trabajo .wk-info-in .wk-kpis--6>div:nth-child(n){min-height:168px;padding:16px 16px 20px}
+  #trabajo .wk-info-in .wk-kpis--6 dd:not(.wk-kd){font-size:clamp(34px,3.25vw,48px)}
+}

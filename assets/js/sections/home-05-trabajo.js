@@ -156,6 +156,32 @@ function rollNumeral(panel) {
   GC.odometer(big, big.getAttribute('data-wk-odo'), { turns: 2, dur: 1400, stagger: 90, delay: 180 });
 }
 
+/* ---------------------------------------------------------------- results tiles roll
+ * The digits of the active case's tiles roll in once the strip is on screen (again on every case change). */
+const kpiVis = new WeakMap();
+let kpiPending = null;
+function rollKpis(dl) {
+  if (RM || !GC.odometer) return;
+  dl.querySelectorAll('dd:not(.wk-kd)').forEach((dd, i) => {
+    const v = dd.dataset.wkV || (dd.dataset.wkV = dd.textContent.trim());
+    delete dd.dataset.odoShape; // rebuild → digits restart from 0
+    GC.odometer(dd, v, { turns: 2, dur: 1200, stagger: 70, delay: 120 + i * 90 });
+  });
+}
+function armKpis(i) {
+  const dl = panels[i] && panels[i].querySelector('.wk-kpis');
+  if (!dl) return;
+  if (kpiVis.get(dl)) { kpiPending = null; rollKpis(dl); } else kpiPending = dl;
+}
+if (!RM && 'IntersectionObserver' in window) {
+  const kpiIO = new IntersectionObserver(es => es.forEach(e => {
+    kpiVis.set(e.target, e.isIntersecting);
+    if (e.isIntersecting && e.target === kpiPending) { kpiPending = null; rollKpis(e.target); }
+  }), { threshold: 0.2 });
+  panels.forEach(p => { const dl = p.querySelector('.wk-kpis'); if (dl) kpiIO.observe(dl); });
+  armKpis(cur);
+}
+
 /* ---------------------------------------------------------------- before/after engine */
 const START = 0.85, END = 0.15;
 const ab = panels.findIndex(p => p.dataset.kind === 'ab');
@@ -370,6 +396,7 @@ main.addEventListener('gc:tab', e => {
     if (RM) { S.mode = 'hold'; S.dv = END; writeDv(END); }
     else { S.mode = 'replay'; S.r0 = performance.now(); S.dv = START; writeDv(START); S.counted = true; countAB(); }
   } else rollNumeral(panels[i]);
+  armKpis(i);
   updateGate();
   syncVideos(true);
   keepTabVisible(i);
