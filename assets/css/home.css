@@ -739,42 +739,40 @@ html.js #mercados:not(.is-on) .mk-bdg--home{scale:.3;opacity:0}
 #trabajo .wk-hr{display:flex;flex-direction:column;align-items:flex-start;gap:24px;justify-self:end;max-width:400px;min-width:0}
 #trabajo .wk-sub{margin:0;font-size:17px;line-height:1.5;color:var(--mut);text-wrap:pretty}
 
-/* case list (rev4, 2026-12-02) -------------------------------------------------------------------
-   The four cases are rows (logo · brand + sector · headline figure · state): all four results read at a glance,
-   the open case's viewer + info follow the list. Only the open case's panel is rendered; the rest are
-   display:none (still in the DOM for no-JS / crawlers). */
-#trabajo .wk-tabs{display:flex;flex-direction:column;border-bottom:1px solid var(--line);margin-bottom:clamp(20px,2.2vw,32px)}
-#trabajo .wk-tab{--d:0s;position:relative;display:grid;grid-template-columns:136px minmax(0,1fr) clamp(280px,31vw,430px) 44px;align-items:center;column-gap:clamp(16px,2.2vw,36px);width:100%;min-width:0;margin:0;padding:22px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;cursor:pointer;color:var(--white);text-align:left;font-family:var(--font-b);font-size:14px;line-height:normal;transition:opacity .7s var(--ease-out) var(--d),translate .7s var(--ease-out) var(--d)}
-html.js #trabajo:not(.is-on) .wk-tab{opacity:0;translate:0 16px}
-#trabajo .wk-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
-#trabajo .wk-tab:nth-child(1){--d:.34s} #trabajo .wk-tab:nth-child(2){--d:.42s} #trabajo .wk-tab:nth-child(3){--d:.5s} #trabajo .wk-tab:nth-child(4){--d:.58s}
-/* logo chip (client logos need a light ground; greyscale until hover / open) */
-#trabajo .wk-chip{justify-self:start;display:flex;align-items:center;justify-content:center;gap:5px;height:44px;min-width:44px;padding:0 13px;border-radius:999px;background:var(--white)}
-#trabajo .wk-chip--3{gap:6px;padding:0 11px}
+/* tabs ----------------------------------------------------------------------------------------- */
+#trabajo .wk-tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#trabajo .wk-tab{position:relative;display:flex;align-items:center;gap:11px;min-width:0;margin:0;padding:8px 12px 8px 8px;border:0;border-radius:999px;cursor:pointer;color:var(--white);background:color-mix(in srgb,var(--white) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--white) 12%,transparent);overflow:hidden;text-align:left;font-family:var(--font-b);font-size:12px;line-height:normal;transition:background .35s,box-shadow .35s,color .35s}
+/* logo chip (reference: 40 px avatar, greyscale until hover / select) */
+#trabajo .wk-chip{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;min-width:40px;padding:0 11px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 0%,transparent);transition:box-shadow .35s}
+#trabajo .wk-chip--3{gap:6px;padding:0 10px}
 #trabajo .wk-chip img{display:block;width:auto;max-width:72px;object-fit:contain;filter:grayscale(1) contrast(.9) opacity(.72);transition:filter .5s}
-#trabajo .wk-tab-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;min-width:0}
-#trabajo .wk-tab-t b{font-family:var(--font-d);font-size:clamp(22px,2.1vw,30px);font-weight:600;line-height:1.1;letter-spacing:-.035em;color:color-mix(in srgb,var(--white) 74%,transparent);transition:color .35s}
-#trabajo .wk-tab-t small{font-size:14px;color:var(--mut)}
-#trabajo .wk-tab-f{display:flex;align-items:baseline;gap:14px;min-width:0}
-#trabajo .wk-tab-f b{flex:none;font-family:var(--font-d);font-size:clamp(30px,3.1vw,46px);font-weight:600;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--white);transition:color .35s}
-#trabajo .wk-tab-f small{font-size:13.5px;line-height:1.3;color:var(--mut);text-wrap:balance}
-/* state mark: chevron in a ring, pointing at the detail under the list; the open row fills it */
-#trabajo .wk-tab-x{position:relative;justify-self:end;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--white) 22%,transparent);transition:background .35s,box-shadow .35s}
-#trabajo .wk-tab-x::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;translate:-50% -70%;rotate:45deg}
-#trabajo .wk-tab:hover .wk-tab-t b,#trabajo .wk-tab.is-active .wk-tab-t b{color:var(--white)}
-#trabajo .wk-tab:hover .wk-chip img,#trabajo .wk-tab.is-active .wk-chip img{filter:none}
-#trabajo .wk-tab:hover .wk-tab-f b,#trabajo .wk-tab.is-active .wk-tab-f b{color:var(--accent)}
-#trabajo .wk-tab:hover .wk-tab-x{box-shadow:inset 0 0 0 1px var(--accent)}
-#trabajo .wk-tab.is-active{cursor:default}
-#trabajo .wk-tab.is-active .wk-tab-x{background:var(--accent);box-shadow:none;color:var(--ink)}
+#trabajo .wk-tab-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+#trabajo .wk-tab-t b{font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trabajo .wk-tab-t small{font-family:var(--font-m);font-size:10.5px;letter-spacing:.02em;color:color-mix(in srgb,var(--white) 66%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s}
+#trabajo .wk-tab:hover{background:color-mix(in srgb,var(--white) 11%,transparent)}
+#trabajo .wk-tab:hover .wk-chip img{filter:none}
+#trabajo .wk-tab.is-active{background:var(--white);color:var(--ink);box-shadow:none}
+#trabajo .wk-tab.is-active .wk-chip{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+#trabajo .wk-tab.is-active .wk-chip img{filter:none}
+#trabajo .wk-tab.is-active small{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+/* 7 s progress (motion.js writes --tp 0→1 on the active tab while auto-rotating) */
+#trabajo .wk-prog{position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 0 .5px var(--ink);transform:scaleX(var(--tp,0));transform-origin:left;pointer-events:none}
+#trabajo .wk-tab:not(.is-active) .wk-prog{opacity:0}
 
-/* panels: the open case follows the list (JS) / all listed (no JS) ------------------------------ */
+/* deck: one grid cell, panels stacked (JS) / listed (no JS) ------------------------------------- */
+#trabajo .wk-deck{display:grid}
 #trabajo .wk-panel{min-width:0}
 html:not(.js) #trabajo .wk-panel+.wk-panel{margin-top:72px}
-html.js #trabajo .wk-panel{display:none}
-html.js #trabajo .wk-panel.is-active{display:block}
+html.js #trabajo .wk-panel{grid-area:1/1;visibility:hidden;pointer-events:none}
+html.js #trabajo .wk-panel.is-active{z-index:1;visibility:visible;pointer-events:auto}
+html.js #trabajo .wk-panel.is-out{z-index:2;visibility:visible;pointer-events:none}
+/* outgoing case: only its media cross-fades (reference .rwwk-case.is-out); chrome + info swap at once */
+html.js #trabajo .wk-panel.is-out .wk-view{background:transparent;box-shadow:none}
+html.js #trabajo .wk-panel.is-out :is(.wk-top,.wk-div,.wk-handle,.wk-cur,.wk-info,.wk-reels){visibility:hidden}
+html.js #trabajo .wk-panel.is-out .wk-case{animation:wk-out .8s ease both}
 html.js #trabajo .wk-panel.is-active .wk-case{animation:wk-in .8s ease both}
 @keyframes wk-in{from{opacity:0}}
+@keyframes wk-out{to{opacity:0}}
 
 /* viewer --------------------------------------------------------------------------------------- */
 #trabajo .wk-view{--dv:.15;--dt:1;position:relative;width:100%;aspect-ratio:16/8;max-height:78svh;border-radius:24px;overflow:hidden;background:var(--pine);isolation:isolate;container-type:inline-size;-webkit-user-select:none;user-select:none}
@@ -977,8 +975,7 @@ html.js #trabajo .wk-panel.is-active .is-on .wk-bars-c span{animation:wk-fade .5
   #trabajo .wk-head{grid-template-columns:1fr;align-items:start}
   #trabajo .wk-hr{justify-self:start;max-width:560px}
   #trabajo .wk-sub{max-width:400px}
-  #trabajo .wk-tab{grid-template-columns:128px minmax(0,1fr) clamp(230px,34vw,320px) 40px}
-  #trabajo .wk-tab-x{width:40px;height:40px}
+  #trabajo .wk-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   #trabajo .wk-view{aspect-ratio:4/3}
   #trabajo .wk-info-in{grid-template-columns:1fr;gap:18px}
   #trabajo .wk-photo--val .wk-ph{object-position:68% 50%}
@@ -1003,18 +1000,9 @@ html.js #trabajo .wk-panel.is-active .is-on .wk-bars-c span{animation:wk-fade .5
   #trabajo .wk-head{gap:24px;margin-bottom:32px}
   #trabajo .wk-hr{justify-self:stretch;max-width:none}
   #trabajo .wk-sub{font-size:16px;max-width:none}
-  /* phone rows: logo over the brand on the left, figure + its label on the right */
-  #trabajo .wk-tab{grid-template-columns:minmax(0,1fr) auto 32px;grid-template-rows:auto auto;column-gap:14px;row-gap:10px;padding:18px 0}
-  #trabajo .wk-chip{grid-area:1/1;height:32px;min-width:32px;padding:0 10px}
-  #trabajo .wk-chip img{scale:.82}
-  #trabajo .wk-tab-t{grid-area:2/1;flex-direction:column;align-items:flex-start;gap:3px}
-  #trabajo .wk-tab-t b{font-size:21px}
-  #trabajo .wk-tab-t small{font-size:13px}
-  #trabajo .wk-tab-f{grid-area:1/2/3/3;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
-  #trabajo .wk-tab-f b{font-size:30px}
-  #trabajo .wk-tab-f small{font-size:12px;max-width:13ch}
-  #trabajo .wk-tab-x{grid-area:1/3/3/4;width:32px;height:32px}
-  #trabajo .wk-tab-x::before{width:7px;height:7px}
+  #trabajo .wk-tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-4px calc(var(--pad,20px)*-1) 8px;padding:6px var(--pad,20px);scroll-padding:0 var(--pad,20px);overscroll-behavior-x:contain}
+  #trabajo .wk-tabs::-webkit-scrollbar{display:none}
+  #trabajo .wk-tab{flex:none;width:auto;max-width:300px;scroll-snap-align:start}
   #trabajo .wk-view{aspect-ratio:4/5;max-height:none;border-radius:20px}
   #trabajo .wk-ch{height:46%}
   /* pills sit over the playing piece here: no backdrop blur (re-computed every frame), a denser tint instead */
@@ -1087,10 +1075,12 @@ html.js #trabajo .wk-panel.is-active .is-on .wk-bars-c span{animation:wk-fade .5
   #trabajo .wk-rings i{animation:none!important;opacity:.35;scale:.5}
   #trabajo .wk-rings i:nth-child(2){scale:.75;opacity:.22}
   #trabajo .wk-rings i:nth-child(3){scale:1;opacity:.12}
+  #trabajo .wk-prog{display:none}
 }
 /* rev3 (2026-10-12, client): on phones the stacked panels kept the tallest case's height, leaving a big gap under the
    shorter cases before "Marcas que confían" — size the stack to the visible case and tighten the brands gap. */
 @media (max-width:809px){
+  html.js #trabajo .wk-panel:not(.is-active):not(.is-out){display:none}
   #trabajo .wk-info{margin-top:20px}
   #trabajo .wk-sum{margin-bottom:16px}
   #trabajo .wk-did{margin-bottom:18px}
